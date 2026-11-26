@@ -13,7 +13,7 @@
 - [x] Etapa 0 — diagnóstico, controle de branch e plano registrado.
 - [x] Etapa 1 — rascunhos salvos em memória ao digitar e nas transições; verificação unitária aprovada; teste E2E pendente na etapa 6.
 - [x] Etapa 2 — validação estrutural dos JSONs e testes negativos aprovados no CI; regressão no navegador pendente na etapa 6.
-- [ ] Etapa 3 — navegação guiada dos roteiros.
+- [x] Etapa 3 — navegação guiada dos quatro roteiros, verificada em Chromium local.
 - [ ] Etapa 4 — acessibilidade e dados de mapa local.
 - [ ] Etapa 5 — revisão curatorial/documental.
 - [ ] Etapa 6 — QA no navegador real e revisão para eventual publicação.
@@ -24,6 +24,12 @@
 - **Etapa 2** — `f31fc43bd8432db5428a783973f3375fd49d0207`: `validateAtlas` reforçado, mensagem de erro amigável e sete novos testes.
 - **CI das etapas 1 e 2** — [GitHub Actions #42275003627](https://github.com/tainaradornas1-creator/Movimentos_Literarios/actions/runs/42275003627): **17/17 testes Node passaram; falhas 0**.
 - **PR de correções** — [#3](https://github.com/tainaradornas1-creator/Movimentos_Literarios/pull/3), em rascunho, base a branch piloto.
+
+## Evidências da etapa 3 — 26/11/2026
+- `atlas-vivo/src/route-session.js` controla ordem, limites e conclusão. A interface mostra progresso, permite ir e voltar, retomar após um desvio e concluir com uma questão de síntese. Os rascunhos continuam somente na aba.
+- **Testes Node:** `cd atlas-vivo && node --check src/app.js && node --check src/route-session.js && npm test`: 22 testes aprovados localmente.
+- **Teste de navegador local:** sirva a raiz do repositório por HTTP e abra `/atlas-vivo/`. Foram percorridos os quatro roteiros em Chromium com teclado (1440 px) e toque emulado (390 px). No roteiro *Quando a poesia desafia a poesia*, escreva uma hipótese fictícia em *Os Sapos*, volte e avance, visite a ficha de Bilac pela conexão, retome a parada e confirme que a hipótese reaparece e consta no TXT exportado. Verifique a síntese, o reinício e o retorno ao mapa.
+- Não foram testados o site publicado, leitor de tela ou aparelho móvel real nesta etapa. O carregamento externo dos contornos ficou isolado no teste.
 
 **Risco residual e limites:** os testes confirmam modelo e integridade, **não** substituem testes de navegação real, teclado/leitor de tela ou revisão editorial. O Pages continua na branch piloto; esta branch de correção não foi publicada.
 
